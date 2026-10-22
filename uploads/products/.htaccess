@@ -1,0 +1,37 @@
+# AL TAIYAR — /uploads/products/ — block script execution
+#
+# Files uploaded here should only ever be served as static images. This file
+# stops any uploaded file (even one that somehow ended up with a .php
+# extension) from being executed as a server-side script. It is a second layer
+# alongside the application's own upload validation (real-image check, forced
+# safe extension, random filename).
+
+# mod_php (Apache 2.4 with php_module)
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+  php_flag engine off
+</IfModule>
+
+# Generic handler/type removal — covers PHP-FPM / CGI setups where php_flag
+# isn't available
+<IfModule mod_mime.c>
+  RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .phps .phar .pl .py .cgi .asp .aspx .sh .fcgi
+  RemoveType .php .phtml .php3 .php4 .php5 .php7 .phps .phar .pl .py .cgi .asp .aspx .sh .fcgi
+</IfModule>
+
+# Explicit deny as a third, independent layer regardless of handler config.
+# (?i) makes it case-insensitive so .PHP / .Php / .PhAr are caught too.
+<FilesMatch "(?i)\.(php|phtml|php[0-9]|phps|phar|pl|py|cgi|asp|aspx|sh|fcgi)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# No directory listing, no CGI execution
+Options -Indexes -ExecCGI

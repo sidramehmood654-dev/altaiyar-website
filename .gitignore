@@ -1,0 +1,137 @@
+# AL TAIYAR UPVC & ALUMINIUM — files that must NEVER go into Git.
+# This file must exist BEFORE the first "git add".
+#
+# Reading guide: the LAST matching rule wins, and a line starting with "!"
+# re-includes a file. Git cannot re-include a file whose parent FOLDER is
+# excluded, so every re-included file below lives in a folder that is not.
+
+# === secrets and per-server configuration =================================
+# includes/config.php is TRACKED (it holds no secrets). The real database
+# details live ONLY in includes/config.local.php, which is ignored, as is any
+# other "config.<something>.php" or "*.local.*" variant (config.production.php,
+# config.local.staging.php, db.local.json ...). The placeholders-only template
+# config.local.example.php IS tracked (re-included at the end of this group).
+/includes/config.local.php
+config.*.php
+config.php.*
+*.local.php
+*.local.*
+!config.local.example.php
+
+# environment files (a placeholder named .env.example may be tracked)
+.env
+.env.*
+*.env
+!.env.example
+
+# passwords, credentials and private keys
+passwords
+passwords.*
+password.txt
+*.passwd
+credentials
+credentials.*
+secrets
+secrets.*
+*.secret
+*.secrets
+.htpasswd
+.htpasswd.*
+.netrc
+.pgpass
+.my.cnf
+.git-credentials
+.ssh/
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+*.jks
+*.keystore
+id_rsa
+id_rsa.*
+id_dsa
+id_dsa.*
+id_ecdsa
+id_ecdsa.*
+id_ed25519
+id_ed25519.*
+
+# === editor, backup and leftover copies of ANY file (e.g. config.php.save) ===
+*.bak
+*.bak.*
+*.backup
+*.old
+*.orig
+*.rej
+*.save
+*.sav
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.#*
+\#*#
+
+# === database exports and customer data ====================================
+# A data dump holds customer quote requests and the admin password hash. Only
+# the three application SQL files below may be tracked; every other .sql file
+# and every export variant is ignored on purpose, so a dump cannot be committed
+# by accident. If you add a new schema or seed file, whitelist it here.
+*.sql
+!/database/schema.sql
+!/database/seed_gallery.sql
+!/database/migration_phase3.sql
+*.sql.*
+*.dump
+*.sqlite
+*.sqlite3
+*.db
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.ods
+*.vcf
+
+# === archives and backup folders ============================================
+*.zip
+*.tar
+*.tar.*
+*.tgz
+*.gz
+*.bz2
+*.xz
+*.7z
+*.rar
+backups/
+backup/
+
+# === uploaded files ==========================================================
+# Everything under uploads/ is ignored by default (so a NEW upload folder is
+# covered automatically). Only the two known folders are opened up, and inside
+# them only the protective .htaccess (blocks script execution) and the .gitkeep
+# placeholder are tracked. Uploaded photos are backed up separately, not in Git.
+/uploads/*
+!/uploads/products/
+!/uploads/gallery/
+/uploads/products/*
+!/uploads/products/.htaccess
+!/uploads/products/.gitkeep
+/uploads/gallery/*
+!/uploads/gallery/.htaccess
+!/uploads/gallery/.gitkeep
+
+# === logs, editor and operating-system files =================================
+*.log
+*.log.*
+error_log
+php_errors*
+/logs/
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

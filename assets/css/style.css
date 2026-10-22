@@ -1,0 +1,614 @@
+/* =========================================================
+   AL TAIYAR UPVC & ALUMINIUM — Design tokens
+   Palette: Dark Navy / Metallic Gold / White (per brand brief)
+   Type: Cinzel (display) + Montserrat (body)
+   Direction: Bold, Industrial, Corporate, Premium — sharp lines,
+   metallic navy panels, gold accents, real installation photography.
+   ========================================================= */
+
+:root {
+  --navy: #0a1a2a;
+  --navy-deep: #060f1a;
+  --navy-light: #142943;
+  --gold: #cfae5a;
+  --gold-bright: #e6c878;
+  --gold-dim: rgba(207, 174, 90, 0.35);
+  --white: #ffffff;
+  --off-white: #f6f4ef;
+  --ink: #10161f;
+  --ink-soft: #4a5462;
+  --line: rgba(207, 174, 90, 0.22);
+  --shadow: 0 20px 50px rgba(6, 15, 26, 0.35);
+
+  --font-display: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  --font-body: 'Montserrat', Arial, sans-serif;
+
+  --container: 1180px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--off-white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  margin: 0 0 .5em;
+  line-height: 1.15;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.on-dark h1, .on-dark h2, .on-dark h3, .on-dark p { color: var(--white); }
+
+p { margin: 0 0 1em; color: var(--ink-soft); }
+.on-dark p { color: rgba(255,255,255,0.78); }
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 2px;
+  background: var(--gold);
+  display: inline-block;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 30px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all .2s ease;
+  border-radius: 2px;
+}
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  color: var(--navy-deep);
+}
+.btn-gold:hover { background: var(--gold-bright); transform: translateY(-1px); }
+.btn-outline {
+  border-color: var(--gold-dim);
+  color: var(--white);
+  background: transparent;
+}
+.btn-outline:hover { border-color: var(--gold); background: rgba(207,174,90,0.08); }
+.btn-outline-dark {
+  border-color: var(--navy);
+  color: var(--navy);
+  background: transparent;
+}
+.btn-outline-dark:hover { background: var(--navy); color: var(--white); }
+.btn-block { width: 100%; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--navy-deep);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  max-width: var(--container);
+  margin: 0 auto;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { height: 48px; width: auto; }
+.brand-text {
+  font-family: var(--font-display);
+  color: var(--white);
+  font-size: 18px;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+}
+.brand-text span {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  font-weight: 700;
+  margin-top: 3px;
+}
+.main-nav { display: flex; align-items: center; gap: 34px; }
+.main-nav a {
+  color: rgba(255,255,255,0.82);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  position: relative;
+  padding: 6px 0;
+}
+.main-nav a:hover, .main-nav a.active { color: var(--gold); }
+.header-cta { display: flex; align-items: center; gap: 14px; }
+.header-phone {
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .03em;
+}
+.header-phone .gold { color: var(--gold); }
+.nav-toggle { display: none; }
+
+@media (max-width: 900px) {
+  .main-nav { position: fixed; top: 78px; left: 0; right: 0; bottom: 0; background: var(--navy-deep);
+    flex-direction: column; align-items: flex-start; padding: 30px 24px; gap: 22px;
+    transform: translateX(100%); transition: transform .25s ease; overflow-y: auto; }
+  .main-nav.open { transform: translateX(0); }
+  .main-nav a { font-size: 16px; }
+  .header-phone { display: none; }
+  .nav-toggle {
+    display: flex; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 8px;
+  }
+  .nav-toggle span { width: 24px; height: 2px; background: var(--gold); display: block; }
+}
+
+/* Narrow phones: logo, brand name, "GET A QUOTE" and the hamburger all share one
+   row. Measured before this block: at 430px and below the button wrapped to two
+   lines (72px tall), the brand name wrapped at 375px and below, and the header
+   grew from 80px to 101px. Scoped to the header only. The mobile menu panel's
+   top edge is moved to match the shorter header so there is no gap or overlap. */
+@media (max-width: 480px) {
+  .header-inner { padding: 12px 14px; gap: 8px; }
+  .brand { gap: 8px; min-width: 0; }
+  .brand img { height: 34px; }
+  .brand-text { font-size: 13px; }
+  .brand-text span { font-size: 8px; letter-spacing: 0.12em; margin-top: 2px; }
+  .header-cta { gap: 8px; }
+  .header-cta .btn { padding: 9px 14px; font-size: 11px; white-space: nowrap; }
+  .nav-toggle { padding: 6px 4px; }
+  .main-nav { top: 63px; }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  background: var(--navy);
+  color: var(--white);
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  opacity: 0.34;
+}
+.hero-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(6,15,26,0.75) 0%, rgba(6,15,26,0.92) 65%, var(--navy-deep) 100%);
+}
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  padding: 120px 24px 100px;
+  max-width: var(--container);
+  margin: 0 auto;
+}
+.hero h1 {
+  color: var(--white);
+  font-size: clamp(34px, 5.4vw, 64px);
+  max-width: 820px;
+  letter-spacing: .01em;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--gold);
+}
+.hero-sub {
+  max-width: 560px;
+  font-size: 17px;
+  color: rgba(255,255,255,0.82);
+}
+.hero-actions { display: flex; gap: 16px; margin-top: 34px; flex-wrap: wrap; }
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 40px;
+  margin-top: 64px;
+  padding-top: 34px;
+  border-top: 1px solid var(--line);
+  max-width: 620px;
+}
+.hero-stats div strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--gold);
+}
+.hero-stats div span {
+  font-size: 12px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+}
+
+/* diagonal wing-clip divider — signature motif, used sparingly */
+.wing-divider {
+  height: 64px;
+  background: var(--off-white);
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+}
+.wing-divider.flip {
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+  background: var(--navy-deep);
+}
+
+/* ---------- Sections ---------- */
+.section { padding: 90px 0; }
+.section-dark { background: var(--navy); }
+.section-deep { background: var(--navy-deep); }
+.section-head { max-width: 640px; margin-bottom: 50px; }
+.section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+
+/* ---------- Category / service cards ---------- */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--line);
+}
+.cat-card {
+  background: var(--navy);
+  padding: 40px 34px;
+  transition: background .2s ease;
+}
+.cat-card:hover { background: var(--navy-light); }
+.cat-num {
+  font-family: var(--font-display);
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: .12em;
+  margin-bottom: 18px;
+  display: block;
+}
+.cat-card h3 { color: var(--white); font-size: 20px; margin-bottom: 10px; }
+.cat-card p { font-size: 14px; margin-bottom: 18px; }
+.cat-card a.cat-link {
+  font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--gold); border-bottom: 1px solid var(--gold-dim); padding-bottom: 3px;
+}
+@media (max-width: 900px) {
+  .cat-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .cat-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- About / split ---------- */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.split img { width: 100%; height: 100%; object-fit: cover; }
+.split-media { position: relative; }
+.split-media::before {
+  content: '';
+  position: absolute;
+  top: -16px; left: -16px;
+  width: 100%; height: 100%;
+  border: 2px solid var(--gold);
+  z-index: -1;
+}
+@media (max-width: 860px) {
+  .split { grid-template-columns: 1fr; gap: 34px; }
+  .split-media { order: -1; }
+}
+
+.check-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+.check-list li::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 8px; height: 8px;
+  margin-top: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+.on-dark .check-list li { color: rgba(255,255,255,0.82); }
+
+/* ---------- USP / feature grid ---------- */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+.feature-card { text-align: left; }
+.feature-index {
+  font-family: var(--font-display);
+  color: var(--gold);
+  font-size: 30px;
+  display: block;
+  margin-bottom: 12px;
+}
+.feature-card h4 { font-size: 16px; margin-bottom: 8px; }
+.feature-card p { font-size: 14px; margin: 0; }
+@media (max-width: 900px) { .feature-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .feature-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Gallery ---------- */
+.gallery-filters {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px;
+}
+.gallery-filters a {
+  padding: 9px 18px;
+  font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  border: 1px solid rgba(10,26,42,0.16);
+  color: var(--navy);
+}
+.gallery-filters a:hover, .gallery-filters a.active {
+  background: var(--navy); color: var(--white); border-color: var(--navy);
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  background: var(--navy);
+}
+.gallery-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .4s ease;
+}
+.gallery-item:hover img { transform: scale(1.06); }
+.gallery-item .tag {
+  position: absolute; left: 10px; bottom: 10px;
+  background: rgba(6,15,26,0.78);
+  color: var(--gold);
+  font-size: 10px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700;
+  padding: 6px 10px;
+}
+@media (max-width: 900px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- Product cards ---------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+.product-card {
+  background: var(--white);
+  border: 1px solid rgba(10,26,42,0.08);
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+.product-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+.product-thumb { aspect-ratio: 4/3; overflow: hidden; background: var(--navy); }
+.product-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.product-body { padding: 24px; }
+.product-body h3 { font-size: 18px; margin-bottom: 8px; }
+.product-body p { font-size: 14px; margin-bottom: 16px; }
+.product-meta {
+  font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--gold);
+  font-weight: 700; margin-bottom: 10px; display: block;
+}
+@media (max-width: 900px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .product-grid { grid-template-columns: 1fr; } }
+
+.empty-state {
+  text-align: center;
+  padding: 60px 24px;
+  color: var(--ink-soft);
+  border: 1px dashed rgba(10,26,42,0.2);
+}
+
+/* ---------- CTA band ---------- */
+.cta-band {
+  background: linear-gradient(120deg, var(--navy-deep), var(--navy) 60%, var(--navy-light));
+  color: var(--white);
+  text-align: center;
+  padding: 80px 24px;
+}
+.cta-band h2 { color: var(--white); }
+.cta-band .btn-row { display: flex; justify-content: center; gap: 16px; margin-top: 26px; flex-wrap: wrap; }
+
+/* ---------- Forms ---------- */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.form-field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+.form-field.full { grid-column: 1 / -1; }
+.form-field label {
+  font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--navy);
+}
+.on-dark .form-field label { color: var(--gold); }
+.form-field input, .form-field select, .form-field textarea {
+  padding: 13px 14px;
+  border: 1px solid rgba(10,26,42,0.18);
+  background: var(--white);
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--ink);
+  border-radius: 2px;
+}
+.on-dark .form-field input, .on-dark .form-field select, .on-dark .form-field textarea {
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.18);
+  color: var(--white);
+}
+.form-field textarea { resize: vertical; min-height: 110px; }
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+  outline: 2px solid var(--gold); outline-offset: 1px;
+}
+@media (max-width: 700px) { .form-grid { grid-template-columns: 1fr; } }
+
+.alert {
+  padding: 16px 18px;
+  border-left: 3px solid var(--gold);
+  background: rgba(207,174,90,0.1);
+  font-size: 14px;
+  margin-bottom: 24px;
+  color: var(--navy);
+}
+.alert-error { border-color: #b3302f; background: rgba(179,48,47,0.08); color: #7a201f; }
+
+/* ---------- Contact info blocks ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+}
+.info-block { margin-bottom: 26px; }
+.info-block .eyebrow { margin-bottom: 6px; }
+.info-block a, .info-block p { font-size: 15px; }
+@media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--navy-deep);
+  color: rgba(255,255,255,0.7);
+  padding: 70px 0 30px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--line);
+}
+.footer-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.footer-brand img { height: 40px; width: auto; }
+.footer-brand span { font-family: var(--font-display); color: var(--white); font-size: 16px; }
+.site-footer h5 {
+  color: var(--gold); font-family: var(--font-body); font-size: 12px; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase; margin-bottom: 18px;
+}
+.site-footer li { margin-bottom: 10px; font-size: 14px; }
+.site-footer a:hover { color: var(--gold); }
+.footer-bottom {
+  padding-top: 24px;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  font-size: 12px; color: rgba(255,255,255,0.45);
+}
+@media (max-width: 860px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .footer-grid { grid-template-columns: 1fr; } }
+
+.whatsapp-float {
+  position: fixed; right: 22px; bottom: 22px; z-index: 200;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #25D366; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.3);
+}
+.whatsapp-float svg { width: 28px; height: 28px; }
+
+/* Phones: the 56px button at a 22px inset covered text and form fields as the
+   page scrolled (measured at 375/390/480px). A smaller button tucked closer to
+   the corner covers far less, and the two places it hid real content get a
+   clear right-hand gutter: the empty-state message and the quote-form fields. */
+@media (max-width: 600px) {
+  .whatsapp-float { width: 46px; height: 46px; right: 14px; bottom: 14px; }
+  .whatsapp-float svg { width: 22px; height: 22px; }
+  .empty-state { padding-right: 74px; }
+  .form-field input, .form-field select, .form-field textarea { margin-right: 60px; }
+  /* the form's submit button is the only .btn-block; leave it the same gutter so
+     its right edge lines up with the fields above it. (A margin would push a
+     width:100% button past its container, so the width is reduced instead.) */
+  .btn-block { width: calc(100% - 60px); }
+}
+
+/* ---------- Breadcrumb / page header ---------- */
+.page-head {
+  background: var(--navy);
+  color: var(--white);
+  padding: 60px 0 44px;
+  border-bottom: 3px solid var(--gold);
+}
+.page-head .eyebrow { margin-bottom: 10px; }
+.page-head h1 { color: var(--white); font-size: clamp(28px, 4vw, 42px); margin: 0; }
+.page-head p { max-width: 620px; margin-top: 12px; }
+
+/* ---------- Utility ---------- */
+.mt-0 { margin-top: 0; }
+.text-center { text-align: center; }
+
+/* ---------- Keyboard focus ----------
+   Before this, the site relied on the browser's default ring. Measured from real
+   screenshots (each Tab stop focused vs blurred), the default ring was visible on
+   every stop but weak on some: about 2.2:1 against the page on the gallery and
+   products filter pills and 1.9:1 on the contact form fields (3:1 is the usual
+   minimum for non-text contrast); elsewhere it measured 14:1 or better.
+   :focus-visible only appears for keyboard / assistive-tech focus, never for
+   mouse clicks, so normal mouse appearance is unchanged.
+   The ring uses TWO colours because neither works alone: gold has too little
+   contrast on the light sections, navy has too little on the dark ones. A dark
+   inner line plus a gold outer line keeps one of them clearly visible on either;
+   box-shadow follows each element's own border-radius. */
+a:focus-visible,
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--navy-deep), 0 0 0 5px var(--gold-bright);
+}
+/* Dark sections: the page itself is navy, so swap the dark inner line for white.
+   (The gallery/products filter pills are deliberately NOT listed: even when a pill
+   is navy it sits on a light page, and the ring is drawn against the page — a
+   white inner line there measured only 1.5:1.) */
+.on-dark a:focus-visible,
+.on-dark button:focus-visible,
+.site-header a:focus-visible,
+.site-header button:focus-visible,
+.site-footer a:focus-visible,
+.cta-band a:focus-visible,
+.cat-card a:focus-visible,
+.page-head a:focus-visible {
+  box-shadow: 0 0 0 2px var(--white), 0 0 0 5px var(--gold-bright);
+}
+/* Form fields already show a gold outline on focus. On a white field that gold is
+   only ~1.9:1, so for KEYBOARD focus use navy there; dark sections keep gold. */
+.form-field input:focus-visible,
+.form-field select:focus-visible,
+.form-field textarea:focus-visible { outline-color: var(--navy-deep); }
+.on-dark .form-field input:focus-visible,
+.on-dark .form-field select:focus-visible,
+.on-dark .form-field textarea:focus-visible { outline-color: var(--gold); }

@@ -1,0 +1,75 @@
+# AL TAIYAR UPVC & ALUMINIUM — root .htaccess (Apache / cPanel shared hosting)
+#
+# Supports the existing PHP application as-is: every .php page keeps working
+# exactly as before. This file adds protection around it; it does not rewrite
+# or redirect any normal page URL, and it does NOT force HTTPS (turn that on
+# only after an SSL certificate is installed and confirmed working).
+
+# ---------------------------------------------------------
+# No directory listings anywhere
+# ---------------------------------------------------------
+Options -Indexes
+
+# ---------------------------------------------------------
+# Never serve sensitive file types over HTTP
+# ---------------------------------------------------------
+<FilesMatch "\.(sql|sqlite|md|log|ini|bak|backup|env|gitignore|gitattributes)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Block access to dotfiles (.htaccess itself, .git, .env, etc.)
+<FilesMatch "^\.">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# ---------------------------------------------------------
+# Folders that are never meant to be requested directly over HTTP
+#   /database/  — schema.sql lives here
+#   /includes/  — config/db/helper files, only ever require_once'd by other
+#                 PHP scripts on the server (that internal use is unaffected)
+# ---------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^database/ - [F,L]
+  RewriteRule ^includes/ - [F,L]
+</IfModule>
+
+# ---------------------------------------------------------
+# Safe security headers (do not affect functionality)
+# ---------------------------------------------------------
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# ---------------------------------------------------------
+# PHP: log errors, never display them to visitors. (includes/config.php sets
+# the same thing in code — this is a second layer for mod_php hosts. On
+# PHP-FPM/CGI hosts these php_flag lines are ignored, which is fine.)
+# ---------------------------------------------------------
+<IfModule mod_php.c>
+  php_flag display_errors off
+  php_flag log_errors on
+</IfModule>
+
+# ---------------------------------------------------------
+# Custom error page
+# NOTE: this path is relative to the domain root. If the site is installed in
+# a sub-folder, change it to e.g. /yourfolder/404.php (and keep BASE_URL in
+# includes/config.php in sync).
+# ---------------------------------------------------------
+ErrorDocument 404 /404.php

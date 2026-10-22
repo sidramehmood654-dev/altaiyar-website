@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AL TAIYAR UPVC & ALUMINIUM — XML Sitemap
+
+  *** MUST BE EDITED BEFORE DEPLOYMENT ***
+  The real production domain is not known yet, so every <loc> below uses the
+  obviously-fake placeholder https://www.your-domain-here.com. Before going
+  live, replace every occurrence with the real domain (scheme + host exactly as
+  visitors will use it, e.g. https://www.example.pk). Do not submit this file to
+  Google Search Console / Bing Webmaster Tools until that is done.
+
+  Each path below is the page's canonical URL (the same path includes/header.php
+  puts in <link rel="canonical">). Only public, indexable pages are listed — no
+  admin, login, error, or form-handler URLs. <lastmod> is intentionally omitted
+  because the pages are database-driven and a made-up date would be misleading.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://www.your-domain-here.com/index.php</loc>
+  </url>
+  <url>
+    <loc>https://www.your-domain-here.com/about.php</loc>
+  </url>
+  <url>
+    <loc>https://www.your-domain-here.com/products.php</loc>
+  </url>
+  <url>
+    <loc>https://www.your-domain-here.com/gallery.php</loc>
+  </url>
+  <url>
+    <loc>https://www.your-domain-here.com/contact.php</loc>
+  </url>
+</urlset>

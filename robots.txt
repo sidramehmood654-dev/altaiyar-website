@@ -1,0 +1,20 @@
+# AL TAIYAR UPVC & ALUMINIUM — robots.txt
+#
+# Everything not listed below is crawlable on purpose: all public pages, the
+# CSS/JS in /assets/, and product/gallery photos in /uploads/ (these images are
+# public page content, so they are deliberately NOT blocked).
+#
+# robots.txt is a request to well-behaved crawlers, not access control. The real
+# protection for /admin/, /includes/ and /database/ is server-side (login,
+# .htaccess) — see .htaccess.
+
+User-agent: *
+Disallow: /admin/
+Disallow: /includes/
+Disallow: /database/
+Disallow: /quote-submit.php
+
+# Sitemap: add a line here ONLY after the real production domain exists and
+# sitemap.xml has been updated to use it, in the form:
+#   Sitemap: https://<your-real-domain>/sitemap.xml
+# (Not added yet — sitemap.xml currently contains a placeholder domain.)
